@@ -6,7 +6,8 @@ metadata:
 spec:
   description: CloudOps GitOps deployment project
   sourceRepos:
-    - "*"
+    - https://github.com/hitachi600/cloudops-gitops.git
+    - git://cloudops-git-server:9418/cloudops-gitops.git
   destinations:
     - namespace: cloudops-dev
       server: https://kubernetes.default.svc

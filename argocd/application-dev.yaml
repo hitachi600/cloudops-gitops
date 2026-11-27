@@ -8,8 +8,7 @@ metadata:
 spec:
   project: cloudops
   source:
-    # Replace <your-github-username> with your GitHub account once cloudops-gitops is pushed.
-    repoURL: https://github.com/<your-github-username>/cloudops-gitops.git
+    repoURL: https://github.com/hitachi600/cloudops-gitops.git
     targetRevision: main
     path: helm/cloudops-app
     helm:
