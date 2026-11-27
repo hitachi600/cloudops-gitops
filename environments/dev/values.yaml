@@ -1,0 +1,19 @@
+# Environment-specific Helm values for dev (Kind local cluster & dev EKS)
+replicaCount: 2
+
+image:
+  repository: cloudops-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 8080
+  nodePort: 30080
+
+env:
+  APP_NAME: "cloudops-api"
+  ENVIRONMENT: "dev"
+  APP_HEALTHY: "true"
+  LOG_LEVEL: "INFO"

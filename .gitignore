@@ -1,0 +1,7 @@
+# Ignore local scratch and sensitive files
+.DS_Store
+Thumbs.db
+*.kubeconfig
+kubeconfig
+.env
+*.tmp
