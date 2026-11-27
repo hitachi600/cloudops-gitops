@@ -3,7 +3,7 @@ replicaCount: 2
 
 image:
   repository: cloudops-api
-  tag: "0.2.2-broken"
+  tag: "0.1.0"
   pullPolicy: IfNotPresent
 
 service:
