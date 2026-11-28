@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudops-eks-dev
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: cloudops
+  source:
+    repoURL: https://github.com/hitachi600/cloudops-gitops.git
+    targetRevision: main
+    path: helm/cloudops-app
+    helm:
+      releaseName: cloudops-app
+      valueFiles:
+        - ../../environments/eks-dev/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudops-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 3
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 1m
