@@ -3,8 +3,8 @@
 replicaCount: 2
 
 image:
-  repository: "<aws-account-id>.dkr.ecr.ap-south-1.amazonaws.com/cloudops-api"
-  tag: "0.1.0"
+  repository: "548850331831.dkr.ecr.ap-south-1.amazonaws.com/cloudops-api"
+  tag: "0.4.0"
   pullPolicy: Always
 
 service:
